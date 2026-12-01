@@ -1,0 +1,15 @@
+{
+  // Worker de sitio estático: sirve el build de Astro (dist/) en xbstack.io
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "xbstack-web",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  },
+  // Dominios personalizados: Cloudflare crea los registros DNS y el certificado
+  "routes": [
+    { "pattern": "xbstack.io", "custom_domain": true },
+    { "pattern": "www.xbstack.io", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}
