@@ -1,0 +1,279 @@
+<title>Manual de marca XBStack</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: manual vertical, secciones con rejilla de circuito tenue; un único momento animado (red que atrae leads) en el hero */
+:root{
+  color-scheme: dark;
+  --ink:#070B14; --panel:#0E1526; --line:#1E2A44; --fg:#E6EDF7; --muted:#8C9BB5;
+  --c1:#22D3EE; --c2:#F5B544; --bg-logo:#070B14;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--fg);font:15px/1.6 var(--body);margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{border-top:1px solid var(--line);padding-block:56px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.05}
+h2{font-size:28px;margin-bottom:8px}
+h3{font-size:18px}
+.eyebrow{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c1)}
+p.lead{color:var(--muted);max-width:62ch}
+.hero{position:relative;min-height:420px;display:grid;align-items:end;padding-block:48px 40px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%}
+.hero p{max-width:56ch;color:var(--muted)}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
+.switch button{font:500 12px var(--mono);background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.switch button[aria-pressed=true]{border-color:var(--c1)}
+.switch i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.switch button:focus-visible,.pick:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.stage{background:var(--bg-logo);aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;gap:14px;padding:24px;transition:background .3s}
+.stage svg.mark{width:96px;height:96px}
+.lockup{display:flex;align-items:center;gap:12px}
+.lockup svg{width:40px;height:40px}
+.word{font:600 27px/1 var(--display);letter-spacing:-.035em;color:var(--wfg,#fff);display:inline-flex;align-items:baseline}
+.word .dot{width:.2em;height:.2em;border-radius:50%;background:var(--c2);margin:0 .06em 0 .08em;align-self:baseline;box-shadow:0 0 0 .07em color-mix(in srgb,var(--c2) 35%,transparent)}
+.word .tld{color:var(--c1);font-weight:500}
+.pulse{stroke-dasharray:22 100;stroke-dashoffset:22;animation:run 2.6s cubic-bezier(.6,0,.3,1) infinite;opacity:var(--pulse,1)}
+@keyframes run{0%{stroke-dashoffset:22}70%,100%{stroke-dashoffset:-100}}
+.stage{position:relative}
+.grid-on .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--c1) 1px,transparent 1px) center/12px 12px,linear-gradient(90deg,var(--c1) 1px,transparent 1px) center/12px 12px;opacity:.12}
+.grid-on .stage svg.mark{outline:1px dashed color-mix(in srgb,var(--c1) 60%,transparent);outline-offset:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.mock{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+.bcard{aspect-ratio:85/55;max-width:100%;border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg-logo);border:1px solid var(--line);position:relative;overflow:hidden}
+.bcard.back{background:#F4F7FB;--wfg:#0B1220;color:#0B1220}
+.bcard small{font:500 11px/1.5 var(--mono);color:var(--muted)}
+.bcard.back small{color:#4A5875}
+.banner{aspect-ratio:4/1;max-width:100%;border-radius:12px;background:var(--bg-logo);border:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 6%;position:relative;overflow:hidden}
+.banner p{margin:0;font:500 clamp(12px,2vw,16px)/1.3 var(--display);color:var(--fg)}
+.avatar{width:88px;height:88px;border-radius:50%;background:var(--bg-logo);display:grid;place-items:center;border:1px solid var(--line);flex:none}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none;stroke-dashoffset:0;stroke-dasharray:none}}
+.card .meta{padding:16px 18px 18px;display:grid;gap:6px}
+.card .meta p{margin:0;color:var(--muted);font-size:14px}
+.pick{margin-top:6px;justify-self:start;font:500 12px var(--mono);background:none;color:var(--c1);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.card.sel{border-color:var(--c1)}
+.palettes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pal{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.sw{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;height:120px}
+.sw div{display:flex;align-items:flex-end;padding:8px;font:500 10px var(--mono)}
+.pal .meta{padding:14px 18px}
+.pal .meta p{margin:4px 0 0;color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font:500 12px var(--mono);margin-top:10px}
+td{padding:4px 0;border-top:1px solid var(--line)}
+td:last-child{text-align:right;color:var(--muted)}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.app{border-radius:14px;border:1px solid var(--line);aspect-ratio:3/2;max-width:100%;display:grid;place-items:center;padding:16px}
+.app.light{background:#F4F7FB;--wfg:#0B1220}
+.app.dark{background:var(--bg-logo)}
+.app{--pulse:0}
+.app.mono{background:#0B1220;--c1:#fff;--c2:#fff}
+.app.fav{background:var(--panel);display:flex;gap:18px;align-items:end;justify-content:center}
+.cap{font:500 11px var(--mono);color:var(--muted);margin-top:8px}
+.type{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.type div{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--panel)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.rules ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.stage{transition:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Sistema: rejilla 64, trazo 3, terminales anillo r3.2, núcleo r5.5 + halo r10. Simetrías exactas. -->
+    <!-- A · Nodo X: cuatro brazos en giro (simetría 90°) forman la X y sugieren un campo que atrae hacia el núcleo -->
+    <symbol id="m-x" viewBox="0 0 64 64">
+      <g fill="none" stroke="var(--c1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 26L20 20V9.2M38 26L44 20H54.8M38 38L44 44V54.8M26 38L20 44H9.2"/>
+      </g>
+      <path class="pulse" pathLength="100" d="M20 9.2V20L26 26" fill="none" stroke="var(--c2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="none" stroke="var(--c1)" stroke-width="2.6">
+        <circle cx="20" cy="6" r="3.2"/><circle cx="58" cy="20" r="3.2"/><circle cx="44" cy="58" r="3.2"/><circle cx="6" cy="44" r="3.2"/>
+      </g>
+      <circle cx="32" cy="32" r="5.5" fill="var(--c2)"/>
+      <circle cx="32" cy="32" r="10" fill="none" stroke="var(--c2)" stroke-width="1.5" opacity=".5"/>
+    </symbol>
+    <!-- B · Stack neuronal: capas 4-3-1; una sola ruta encendida muestra el camino del lead -->
+    <symbol id="m-stack" viewBox="0 0 64 64">
+      <g stroke="var(--c1)" stroke-width="2" stroke-linecap="round" opacity=".45">
+        <path d="M8 52L16 32M24 52L16 32M40 52L32 32M40 52L48 32M56 52L48 32M16 32L32 12M48 32L32 12"/>
+      </g>
+      <path class="pulse-solid" d="M24 52L32 32L32 12" fill="none" stroke="var(--c2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="none" stroke="var(--c1)" stroke-width="2.6">
+        <circle cx="8" cy="52" r="3.2"/><circle cx="40" cy="52" r="3.2"/><circle cx="56" cy="52" r="3.2"/>
+        <circle cx="16" cy="32" r="3.6"/><circle cx="48" cy="32" r="3.6"/>
+      </g>
+      <circle cx="24" cy="52" r="3.2" fill="var(--c2)"/><circle cx="32" cy="32" r="3.6" fill="var(--c2)"/>
+      <circle cx="32" cy="12" r="5.5" fill="var(--c2)"/>
+      <circle cx="32" cy="12" r="10" fill="none" stroke="var(--c2)" stroke-width="1.5" opacity=".5"/>
+    </symbol>
+    <!-- C · Atractor: seis nodos en espiral (simetría 60°) hacia el núcleo -->
+    <symbol id="m-orbit" viewBox="0 0 64 64">
+      <g fill="none" stroke="var(--c1)" stroke-width="2.6" stroke-linecap="round" opacity=".9">
+        <path d="M51.0 32.0Q45.0 42.9 34.8 42.6M41.5 48.5Q29.0 48.7 24.2 39.8M22.5 48.5Q16.0 37.8 21.4 29.2M13.0 32.0Q19.0 21.1 29.2 21.4M22.5 15.5Q35.0 15.3 39.8 24.2M41.5 15.5Q48.0 26.2 42.6 34.8"/>
+      </g>
+      <g fill="none" stroke="var(--c1)" stroke-width="2.6">
+        <circle cx="54.2" cy="32" r="3.2"/><circle cx="43.1" cy="51.2" r="3.2"/><circle cx="20.9" cy="51.2" r="3.2"/>
+        <circle cx="9.8" cy="32" r="3.2"/><circle cx="20.9" cy="12.8" r="3.2"/><circle cx="43.1" cy="12.8" r="3.2"/>
+      </g>
+      <circle cx="32" cy="32" r="5.5" fill="var(--c2)"/>
+      <circle cx="32" cy="32" r="10" fill="none" stroke="var(--c2)" stroke-width="1.5" opacity=".5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="eyebrow">xbstack.io · Manual de marca · v0.2</span>
+    <h1>Una red viva que atrae oportunidades</h1>
+    <p>Cada nodo es una señal: un clic, un formulario, un mensaje. XBStack los conecta en un circuito que se ajusta solo y lleva a un único destino, la reunión calificada.</p>
+  </div>
+</header>
+
+<main>
+<section><div class="wrap">
+  <span class="eyebrow">01 · Logotipo</span>
+  <h2>Tres propuestas de símbolo</h2>
+  <p class="lead">Las tres comparten un sistema: rejilla de 64, trazo de 3, terminales en anillo y un único núcleo encendido con halo, que es la oportunidad. Pasa el cursor o espera: un pulso recorre la red hacia el núcleo. Cambia la paleta para ver cada símbolo en las tres variaciones.</p>
+  <div class="tools"><div class="switch" id="switch" role="group" aria-label="Paleta"></div><button class="pick" id="gridBtn" aria-pressed="false">Mostrar rejilla de construcción</button></div>
+  <div class="logos" id="logos"></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">02 · Color</span>
+  <h2>Variaciones cromáticas</h2>
+  <p class="lead">El fondo profundo hace de placa de circuito. El color primario son las conexiones. El acento marca el lead y solo aparece una vez por pieza.</p>
+  <div class="palettes" id="pals"></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">03 · Aplicaciones</span>
+  <h2 id="appTitle">Símbolo seleccionado en uso</h2>
+  <p class="lead">Versión sobre fondo oscuro, sobre fondo claro, en monocromo y reducida a favicon. El símbolo se lee bien hasta los 16 px.</p>
+  <div class="apps" id="apps"></div>
+  <div class="mock" id="mock"></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">04 · Tipografía</span>
+  <h2>Tres voces</h2>
+  <div class="type">
+    <div><span class="eyebrow">Display</span><p style="font:600 34px/1.1 var(--display);margin:10px 0">Space Grotesk</p><p class="cap">Titulares y logotipo · 500–700 · tracking −2%</p></div>
+    <div><span class="eyebrow">Texto</span><p style="font:400 22px/1.3 var(--body);margin:10px 0">Inter, para leer sin esfuerzo</p><p class="cap">Párrafos y UI · 400–600 · 15–18 px</p></div>
+    <div><span class="eyebrow">Técnica</span><p style="font:500 20px/1.3 var(--mono);margin:10px 0">CPL $4.20 · CAPI ✓</p><p class="cap">Etiquetas, métricas, datos · JetBrains Mono</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">05 · Reglas</span>
+  <h2>Uso correcto</h2>
+  <div class="rules">
+    <div><h3>Sí</h3><ul><li>Área de respeto igual al diámetro del nodo central en los cuatro lados.</li><li>Tamaño mínimo: 16 px el símbolo, 96 px el logotipo completo.</li><li>Un solo nodo de acento por pieza: es el lead.</li></ul></div>
+    <div><h3>No</h3><ul><li>No rotar ni deformar las trazas.</li><li>No aplicar degradados ni sombras al símbolo.</li><li>No usar el acento en las conexiones ni en grandes superficies.</li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<script>
+const PALETTES=[
+  {id:'obsidiana',name:'Obsidiana sináptica',desc:'Recomendada. Cian eléctrico sobre azul noche con un ámbar de señal. Combina con el retrato y la oficina en tonos fríos.',ink:'#070B14',panel:'#0E1526',c1:'#22D3EE',c2:'#F5B544',light:'#E6EDF7'},
+  {id:'bio',name:'Bioluminiscente',desc:'Verde menta sobre tinta petróleo, con coral como lead. Más orgánica, se acerca a la idea de neuronas.',ink:'#06120F',panel:'#0C1F1B',c1:'#34E5B0',c2:'#FF7A59',light:'#E3F4EE'},
+  {id:'cobre',name:'Cobre eléctrico',desc:'Grafito con trazas de cobre, como un PCB real, y azul hielo como lead. Más sobria y corporativa.',ink:'#0F1113',panel:'#1A1D21',c1:'#E0915A',c2:'#7CC4FF',light:'#F1ECE6'}
+];
+const LOGOS=[
+  {id:'m-x',name:'A · Nodo X',idea:'Cuatro brazos de circuito en giro forman la X de XBStack y convergen en un núcleo encendido. El giro sugiere un campo que atrae; un pulso ámbar recorre un brazo hasta la oportunidad.'},
+  {id:'m-stack',name:'B · Stack neuronal',idea:'Capas 4-3-1 de una red neuronal. Entre todas las señales, una sola ruta se enciende y sube hasta la oportunidad: cuenta el trabajo de filtrar y calificar.'},
+  {id:'m-orbit',name:'C · Atractor',idea:'Seis nodos en espiral hacia el núcleo, como leads atraídos por un campo. El símbolo más abstracto y el que mejor funciona animado.'}
+];
+let pal=PALETTES[0], logo=LOGOS[0];
+const root=document.documentElement;
+const use=(id,cls='')=>`<svg class="${cls}" viewBox="0 0 64 64" role="img" aria-label="Símbolo XBStack"><use href="#${id}"/></svg>`;
+const lockup=id=>`<div class="lockup">${use(id)}<span class="word">xbstack<i class="dot"></i><span class="tld">io</span></span></div>`;
+
+function applyPalette(p){
+  pal=p;
+  root.style.setProperty('--c1',p.c1);root.style.setProperty('--c2',p.c2);
+  root.style.setProperty('--bg-logo',p.ink);root.style.setProperty('--ink',p.ink);root.style.setProperty('--panel',p.panel);
+  document.querySelectorAll('#switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===p.id));
+}
+document.getElementById('switch').innerHTML=PALETTES.map(p=>`<button data-id="${p.id}" aria-pressed="false"><i style="background:${p.c1}"></i><i style="background:${p.c2}"></i>${p.name}</button>`).join('');
+document.getElementById('switch').addEventListener('click',e=>{const b=e.target.closest('button');if(b)applyPalette(PALETTES.find(p=>p.id===b.dataset.id))});
+
+function renderLogos(){
+  document.getElementById('logos').innerHTML=LOGOS.map(l=>`
+    <article class="card ${l.id===logo.id?'sel':''}">
+      <div class="stage">${use(l.id,'mark')}${lockup(l.id)}</div>
+      <div class="meta"><h3>${l.name}</h3><p>${l.idea}</p>
+      <button class="pick" data-id="${l.id}">${l.id===logo.id?'● Seleccionado':'Ver en aplicaciones'}</button></div>
+    </article>`).join('');
+}
+document.getElementById('gridBtn').addEventListener('click',e=>{const on=document.getElementById('logos').classList.toggle('grid-on');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Ocultar rejilla':'Mostrar rejilla de construcción'});
+document.getElementById('logos').addEventListener('click',e=>{const b=e.target.closest('.pick');if(b){logo=LOGOS.find(l=>l.id===b.dataset.id);renderLogos();renderApps()}});
+
+function renderApps(){
+  document.getElementById('appTitle').textContent=`${logo.name} en uso`;
+  document.getElementById('apps').innerHTML=`
+    <div><div class="app dark">${lockup(logo.id)}</div><p class="cap">Fondo oscuro · uso principal</p></div>
+    <div><div class="app light">${lockup(logo.id)}</div><p class="cap">Fondo claro · documentos y propuestas</p></div>
+    <div><div class="app mono">${lockup(logo.id)}</div><p class="cap">Monocromo · sellos, grabados, una tinta</p></div>
+    <div><div class="app fav">${[64,32,16].map(s=>`<div style="width:${s}px;height:${s}px;background:var(--bg-logo);border-radius:${s/5}px;display:grid;place-items:center"><svg viewBox="0 0 64 64" width="${s*.8}" height="${s*.8}"><use href="#${logo.id}"/></svg></div>`).join('')}</div><p class="cap">Favicon · 64 / 32 / 16 px</p></div>`;
+  document.getElementById('mock').innerHTML=`
+    <div><div class="bcard">${lockup(logo.id)}<small>Xavier Buenaño<br>Founder &amp; Lead Systems Architect</small></div><p class="cap">Tarjeta · anverso</p></div>
+    <div><div class="bcard back"><svg viewBox="0 0 64 64" width="44" height="44" style="--pulse:0;--bg-logo:#F4F7FB"><use href="#${logo.id}"/></svg><small>xavier@xbstack.io<br>xbstack.io · Quito, Ecuador</small></div><p class="cap">Tarjeta · reverso</p></div>
+    <div style="grid-column:1/-1"><div class="banner"><div class="avatar"><svg viewBox="0 0 64 64" width="54" height="54"><use href="#${logo.id}"/></svg></div><p>Sistemas que convierten señales<br>en reuniones calificadas.</p></div><p class="cap">Portada de LinkedIn con avatar</p></div>`;
+}
+
+document.getElementById('pals').innerHTML=PALETTES.map(p=>`
+  <div class="pal">
+    <div class="sw">
+      <div style="background:${p.ink};color:${p.light}">Fondo</div>
+      <div style="background:${p.panel};color:${p.light}">Panel</div>
+      <div style="background:${p.c1};color:${p.ink}">Red</div>
+      <div style="background:${p.c2};color:${p.ink}">Lead</div>
+    </div>
+    <div class="meta"><h3>${p.name}</h3><p>${p.desc}</p>
+      <table><tr><td>Fondo</td><td>${p.ink}</td></tr><tr><td>Panel</td><td>${p.panel}</td></tr><tr><td>Red · primario</td><td>${p.c1}</td></tr><tr><td>Lead · acento</td><td>${p.c2}</td></tr><tr><td>Texto</td><td>${p.light}</td></tr></table>
+    </div>
+  </div>`).join('');
+
+applyPalette(pal);renderLogos();renderApps();
+
+/* Red viva: nodos conectados; los leads (acento) viajan por las conexiones hacia el núcleo */
+const cv=document.getElementById('net'),ctx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,nodes=[],core,leads=[];
+function setup(){
+  const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);
+  core={x:W*.78,y:H*.38};
+  const n=Math.round(Math.min(70,W/14));
+  nodes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}));
+}
+function near(a,d){return nodes.filter(b=>b!==a&&Math.hypot(a.x-b.x,a.y-b.y)<d)}
+function frame(){
+  const c1=getComputedStyle(root).getPropertyValue('--c1').trim(),c2=getComputedStyle(root).getPropertyValue('--c2').trim();
+  ctx.clearRect(0,0,W,H);
+  for(const a of nodes){
+    if(!still){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}
+  }
+  ctx.strokeStyle=c1;ctx.lineWidth=1;
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+    const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<120){ctx.globalAlpha=(1-d/120)*.35;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+  }
+  ctx.globalAlpha=.8;ctx.fillStyle=c1;
+  for(const a of nodes){ctx.beginPath();ctx.arc(a.x,a.y,1.8,0,7);ctx.fill()}
+  if(!still&&Math.random()<.05&&leads.length<14){const s=nodes[Math.random()*nodes.length|0];leads.push({x:s.x,y:s.y,t:0})}
+  ctx.fillStyle=c2;
+  leads=leads.filter(l=>{l.t+=.006;l.x+=(core.x-l.x)*l.t*.08;l.y+=(core.y-l.y)*l.t*.08;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(l.x,l.y,2.6,0,7);ctx.fill();return Math.hypot(core.x-l.x,core.y-l.y)>4});
+  ctx.globalAlpha=1;ctx.beginPath();ctx.arc(core.x,core.y,7,0,7);ctx.fill();
+  ctx.globalAlpha=.3;ctx.strokeStyle=c2;ctx.beginPath();ctx.arc(core.x,core.y,14+Math.sin(performance.now()/500)*2,0,7);ctx.stroke();
+  ctx.globalAlpha=1;
+  // velo para que el texto se lea
+  const g=ctx.createLinearGradient(0,H,0,0);g.addColorStop(0,pal.ink);g.addColorStop(.6,pal.ink+'00');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  if(!still)requestAnimationFrame(frame);
+}
+setup();frame();addEventListener('resize',()=>{setup();if(still)frame()});
+</script>

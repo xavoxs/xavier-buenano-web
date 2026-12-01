@@ -1,0 +1,28 @@
+---
+const plans = [
+  { n: 'Growth', price: '$750', d: 'Flujo constante y medible de reuniones para empresas de servicios.', f: ['Meta Ads, Google Ads o TikTok Ads (un canal)', '1 landing optimizada', 'Formulario → CRM + alerta WhatsApp', 'GTM + GA4', 'Dashboard en tiempo real'], hot: false },
+  { n: 'Scale + IA', price: '$1,150', d: 'Captación multicanal, pre-calificación con IA y atribución Server-Side.', f: ['Meta + Google + TikTok + Retargeting', 'Hasta 3 landings segmentadas', 'Agente IA en WhatsApp que agenda', 'Meta CAPI + TikTok Events API + Enhanced Conversions', 'n8n, CRM u Odoo'], hot: true },
+];
+---
+<section id="planes" class="py-28 md:py-40">
+  <div class="mx-auto max-w-5xl px-6">
+    <h2 class="text-center text-3xl font-semibold leading-[1.09] text-white sm:text-[44px]">Llave en mano.<br /><span class="text-slate-500">Sin contratos eternos.</span></h2>
+    <p class="mx-auto mt-6 max-w-md text-center text-slate-400">Setup inicial único y luego operación mensual basada en datos.</p>
+    <div class="mt-16 grid gap-4 md:grid-cols-2">
+      {plans.map((p) => (
+        <div class={`flex flex-col rounded-3xl p-8 ${p.hot ? 'bg-obsidian-850 ring-1 ring-cyan-400/40' : 'bg-obsidian-900'}`}>
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-semibold text-white">{p.n}</h3>
+            {p.hot && <span class="rounded-full bg-cyan-400/15 px-3 py-1 text-xs font-semibold text-cyan-300">Más solicitado</span>}
+          </div>
+          <p class="mt-2 text-[15px] text-slate-400">{p.d}</p>
+          <p class="mt-8"><span class="font-display text-5xl font-semibold tracking-tight text-white">{p.price}</span> <span class="text-sm text-slate-500">USD / mes</span></p>
+          <ul class="mt-8 space-y-3 text-[15px] text-slate-300">
+            {p.f.map((x) => <li class="flex gap-3"><span class="text-cyan-400">✓</span>{x}</li>)}
+          </ul>
+          <a href="#auditoria" class={`mt-10 rounded-full py-3 text-center text-[15px] font-semibold transition-colors ${p.hot ? 'bg-cyan-400 text-obsidian-950 hover:bg-cyan-300' : 'bg-white/[0.06] text-white hover:bg-white/10'}`}>Empezar con {p.n}</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
