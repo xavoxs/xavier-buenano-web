@@ -1,0 +1,130 @@
+---
+// Webs y apps: tres pestañas (Sitios · E-commerce · Apps web), dos servicios cada una y una vista previa ilustrativa.
+const tabs = [
+  {
+    id: 'sitios', label: 'Sitios',
+    items: [
+      ['Landing pages de conversión', 'Una por servicio o campaña, rápidas y medidas desde el servidor. Cada formulario llega a tu CRM con su campaña de origen.'],
+      ['Sitio con blog y SEO', 'Contenido que atrae demanda orgánica y la suma al mismo embudo que tu pauta, con un gestor fácil para tu equipo.'],
+    ],
+  },
+  {
+    id: 'ecommerce', label: 'E-commerce',
+    items: [
+      ['Tienda conectada a Odoo', 'Inventario, facturación y logística en un solo sistema. Cada venta vuelve a Meta, Google y TikTok como evento de optimización.'],
+      ['Catálogo B2B con cotización', 'Tus clientes arman su pedido sin pagar en línea y cada solicitud entra al CRM como oportunidad calificada.'],
+    ],
+  },
+  {
+    id: 'apps', label: 'Apps web',
+    items: [
+      ['Cotizadores y calculadoras', 'Herramientas que dan valor al prospecto mientras lo califican: simuladores, cotizadores y calculadoras de retorno.'],
+      ['Dashboards a medida', 'Ventas y marketing en un panel que lee tu CRM, Odoo y las plataformas de anuncios, por campaña y por vendedor.'],
+    ],
+  },
+];
+---
+<section id="webs" class="py-28 md:py-40">
+  <div class="mx-auto max-w-6xl px-6">
+    <h2 class="text-center text-3xl font-semibold leading-[1.09] text-white sm:text-[44px]">Webs y apps que<br /><span class="lux">alimentan tu sistema.</span></h2>
+    <p class="mx-auto mt-6 max-w-xl text-center text-slate-400">Diseñamos y desarrollamos cada pieza conectada desde el primer día a tu CRM, tu medición y tus campañas.</p>
+
+    <div class="mt-14 flex justify-center">
+      <div role="tablist" aria-label="Tipos de proyecto" class="inline-flex gap-1 rounded-full bg-obsidian-900 p-1 ring-1 ring-white/5">
+        {tabs.map((t, i) => (
+          <button role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+            class="xb-tab rounded-full px-5 py-2 text-[15px] font-semibold text-slate-400 transition-colors hover:text-white aria-selected:bg-white/[0.08] aria-selected:text-white">
+            {t.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-10 rounded-[28px] bg-obsidian-900 p-3 ring-1 ring-white/5 sm:p-5">
+      {tabs.map((t, i) => (
+        <div role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0} class="xb-panel grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          <div class="grid gap-3">
+            {t.items.map(([h, p]) => (
+              <div class="rounded-[20px] bg-obsidian-950 p-7 ring-1 ring-white/5">
+                <h3 class="text-xl font-semibold text-white">{h}</h3>
+                <p class="mt-2 text-[15px] leading-relaxed text-slate-400">{p}</p>
+              </div>
+            ))}
+          </div>
+
+          <!-- Vista previa ilustrativa -->
+          <div class="relative min-h-[300px] overflow-hidden rounded-[20px] bg-obsidian-950 ring-1 ring-white/5" aria-hidden="true">
+            <div class="flex items-center gap-1.5 border-b border-white/5 px-4 py-3">
+              <span class="h-2 w-2 rounded-full bg-white/10"></span><span class="h-2 w-2 rounded-full bg-white/10"></span><span class="h-2 w-2 rounded-full bg-white/10"></span>
+              <span class="ml-3 h-5 flex-1 rounded-full bg-white/[0.04]"></span>
+            </div>
+            <div class="p-6">
+              {t.id === 'sitios' && (
+                <div>
+                  <div class="h-3 w-20 rounded-full bg-cyan-400/60"></div>
+                  <div class="mt-5 h-6 w-4/5 rounded-md bg-white/15"></div>
+                  <div class="mt-2 h-6 w-3/5 rounded-md bg-white/15"></div>
+                  <div class="mt-5 h-2.5 w-full rounded-full bg-white/[0.06]"></div>
+                  <div class="mt-2 h-2.5 w-11/12 rounded-full bg-white/[0.06]"></div>
+                  <div class="mt-6 flex gap-2"><div class="h-9 w-32 rounded-full bg-cyan-400"></div><div class="h-9 w-24 rounded-full bg-white/[0.06]"></div></div>
+                  <div class="mt-6 flex items-center gap-2 text-[13px] font-semibold text-slate-400"><span class="h-1.5 w-1.5 rounded-full bg-blue-500 shadow-[0_0_8px_#FFB347]"></span>Nuevo lead · Meta Ads · Campaña "Consultoría"</div>
+                </div>
+              )}
+              {t.id === 'ecommerce' && (
+                <div>
+                  <div class="grid grid-cols-3 gap-3">
+                    {[0, 1, 2].map(() => (
+                      <div class="rounded-xl bg-white/[0.04] p-3"><div class="aspect-square rounded-lg bg-white/[0.06]"></div><div class="mt-3 h-2.5 w-3/4 rounded-full bg-white/10"></div><div class="mt-2 h-2.5 w-1/3 rounded-full bg-cyan-400/60"></div></div>
+                    ))}
+                  </div>
+                  <div class="mt-5 flex flex-wrap gap-2 text-[13px] font-semibold">
+                    <span class="rounded-full bg-cyan-400/10 px-3 py-1 text-cyan-300">Stock sincronizado con Odoo</span>
+                    <span class="rounded-full bg-white/[0.06] px-3 py-1 text-slate-300">Compra → CAPI</span>
+                  </div>
+                </div>
+              )}
+              {t.id === 'apps' && (
+                <div>
+                  <div class="flex items-center justify-between text-[13px] font-semibold"><span class="text-slate-400">Reuniones por campaña</span><span class="text-cyan-400">+18% este mes</span></div>
+                  <div class="mt-5 flex h-32 items-end gap-2">
+                    {[38, 52, 44, 66, 58, 80, 72, 94].map((h, k) => (
+                      <div class={`flex-1 rounded-t-md ${k === 7 ? 'bg-cyan-400' : 'bg-white/10'}`} style={`height:${h}%`}></div>
+                    ))}
+                  </div>
+                  <div class="mt-6 rounded-xl bg-white/[0.04] p-4">
+                    <div class="flex justify-between text-[13px] font-semibold"><span class="text-slate-400">Cotizador · Presupuesto mensual</span><span class="text-white">$1,500</span></div>
+                    <div class="mt-3 h-1.5 rounded-full bg-white/10"><div class="h-1.5 w-3/5 rounded-full bg-cyan-400"></div></div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .xb-panel[hidden] { display: none; }
+</style>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.xb-tab')];
+  const select = (t: HTMLButtonElement) => {
+    tabs.forEach((b) => {
+      const on = b === t;
+      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(b.getAttribute('aria-controls')!)!;
+      panel.hidden = !on;
+      if (on) panel.animate?.([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); }
+    });
+  });
+</script>
