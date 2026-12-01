@@ -1,0 +1,25 @@
+---
+---
+<section id="diagnostico-operativo" class="py-28 md:py-40">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="border-t border-white/5 pt-24">
+      <h2 class="max-w-4xl text-3xl font-semibold leading-[1.1] text-white sm:text-[44px]">
+        El presupuesto no se pierde en el anuncio.
+        <span class="text-slate-500">Se pierde entre el clic y tu equipo comercial, donde nadie está mirando.</span>
+      </h2>
+    </div>
+    <div class="mt-20 grid gap-4 md:grid-cols-3">
+      {[
+        ['Latencia', 'Leads enfriados por demora', 'Cada hora sin respuesta, el prospecto compara, se enfría o le contesta otro.'],
+        ['Ruido', 'Vendedores persiguiendo curiosos', 'Sin un filtro previo, tu equipo llama a quien no tiene presupuesto ni perfil.'],
+        ['Ceguera', 'Atribución a ciegas', 'Sin saber qué campaña trajo las ventas reales, el algoritmo optimiza clics en lugar de ventas.'],
+      ].map(([k, h, p]) => (
+        <div class="rounded-3xl bg-obsidian-900 p-8">
+          <span class="text-[15px] font-semibold text-cyan-400">{k}</span>
+          <h3 class="mt-10 text-xl font-semibold text-white">{h}</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-slate-400">{p}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

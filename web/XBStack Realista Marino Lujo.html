@@ -1,0 +1,293 @@
+<title>XBStack Realista Marino</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: manual vertical, azul marino profundo con filetes dorados; partículas de luz recorren las pistas hasta el LED; cada símbolo se presenta como una pieza física sobre su placa (soldermask), con versión plana al lado */
+:root{
+  color-scheme:dark;
+  --ink:#03060D; --panel:#081024; --line:#18233F; --fg:#EEF1F7; --muted:#8E9AB6; --hair:#E9C46A33;
+  --gold:#E9C46A; --led:#FFB347; --mask:#060D1F;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--fg);font:15px/1.6 var(--body);margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{border-top:1px solid var(--line);padding-block:64px;position:relative}
+section::before{content:"";position:absolute;top:-1px;left:50%;width:min(220px,40%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.02;font-weight:500}
+h1 em,h2 em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;letter-spacing:0;background:linear-gradient(100deg,#F8E3A3,#D9A94A 45%,#F3D27E 65%,#B07A2A);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:28px;margin-bottom:8px}
+h3{font-size:18px}
+.eyebrow{font:500 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+p.lead{color:var(--muted);max-width:62ch}
+.hero{padding-block:56px 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.hero p{color:var(--muted);max-width:52ch}
+.hero .board{border-radius:20px;overflow:hidden;border:1px solid var(--line);min-width:0}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.pcb{background:radial-gradient(ellipse at 50% 45%,#0C1A3A 0%,var(--mask) 70%);position:relative}
+.pcb canvas.live{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.motion{aspect-ratio:16/7;max-width:100%;border-radius:20px;overflow:hidden;border:1px solid var(--line);display:grid;place-items:center;margin-top:20px}
+.motion svg.real{position:relative;width:auto;height:58%}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:20px;counter-reset:s}
+.steps div{border-top:1px solid var(--hair);padding-top:12px}
+.steps h3{font-size:16px}.steps p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.ctrl button{font:500 12px var(--mono);background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.ctrl button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.ctrl button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pcb svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,#0A142C,var(--panel));border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hair);border-radius:16px;overflow:hidden;min-width:0}
+.stage{aspect-ratio:1/1;max-width:100%;display:grid;place-items:center}
+.stage svg.real{position:relative;width:78%;height:78%}
+.meta{padding:16px 18px 20px;display:grid;gap:8px}
+.meta p{margin:0;color:var(--muted);font-size:14px}
+.flat{display:flex;align-items:center;gap:12px;padding-top:10px;border-top:1px solid var(--line)}
+.flat svg{width:34px;height:34px}
+.word{font:600 24px/1 var(--display);letter-spacing:-.035em;color:var(--wfg,#fff);display:inline-flex;align-items:baseline}
+.word .dot{width:.2em;height:.2em;border-radius:50%;background:var(--led);margin:0 .06em 0 .08em;box-shadow:0 0 .35em var(--led)}
+.word .tld{color:var(--gold);font-weight:500}
+.cap{font:500 11px var(--mono);color:var(--muted);margin:8px 0 0}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.chip{border-radius:14px;border:1px solid var(--line);overflow:hidden;background:var(--panel)}
+.chip div{height:96px}
+.chip p{margin:0;padding:10px 12px;font:500 12px/1.5 var(--mono)}
+.chip p span{color:var(--muted);display:block}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tile{border-radius:16px;border:1px solid var(--line);aspect-ratio:3/2;max-width:100%;display:grid;place-items:center;overflow:hidden;position:relative}
+.tile.light{background:#F3F1EC;--wfg:#14181B}
+.lock{display:flex;align-items:center;gap:12px;position:relative}
+.lock svg{width:52px;height:52px}
+.icon{width:96px;height:96px;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px #0008, inset 0 0 0 1px #ffffff14;position:relative}
+.icon svg{width:100%;height:100%;display:block}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.compare div{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel)}
+.compare ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+.led-core{animation:breathe 2.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes breathe{50%{opacity:.6}}
+.spark{stroke-dasharray:10 200;animation:spark 3.2s linear infinite}
+@keyframes spark{from{stroke-dashoffset:210}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.led-core,.spark{animation:none}.spark{stroke-dasharray:none;opacity:0}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <!-- Materiales -->
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8E3A3"/><stop offset=".35" stop-color="#D9A94A"/><stop offset=".6" stop-color="#F3D27E"/><stop offset="1" stop-color="#9C6B22"/>
+  </linearGradient>
+  <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBE7AE"/><stop offset=".5" stop-color="#D4A044"/><stop offset="1" stop-color="#8E5F1C"/>
+  </linearGradient>
+  <radialGradient id="ledG" cx=".4" cy=".35" r=".7">
+    <stop offset="0" stop-color="#FFF6DC"/><stop offset=".35" stop-color="#FFC266"/><stop offset=".8" stop-color="#F08A1C"/><stop offset="1" stop-color="#9A4A05"/>
+  </radialGradient>
+  <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#FFB347" stop-opacity=".75"/><stop offset=".45" stop-color="#FFB347" stop-opacity=".18"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2B3238"/><stop offset=".5" stop-color="#14191D"/><stop offset="1" stop-color="#0A0D10"/>
+  </linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="bevel" x="-10%" y="-10%" width="120%" height="120%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="a"/>
+    <feSpecularLighting in="a" surfaceScale="2.2" specularConstant=".9" specularExponent="22" lighting-color="#fff6d8" result="s"><feDistantLight azimuth="225" elevation="50"/></feSpecularLighting>
+    <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+    <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".55"/>
+  </filter>
+  <filter id="drop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#000" flood-opacity=".7"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .62  0 0 0 0 .85  0 0 0 .06 0"/></filter>
+
+  <!-- Vía metalizada -->
+  <g id="via"><circle r="7" fill="url(#gold)" filter="url(#drop)"/><circle r="3.2" fill="#050607"/><circle r="7" fill="none" stroke="#FFF1C4" stroke-opacity=".5" stroke-width=".8"/></g>
+  <!-- LED: el lead -->
+  <g id="led"><circle r="30" fill="url(#halo)"/><circle class="led-core" r="11" fill="url(#ledG)" filter="url(#glow)"/><circle r="11" fill="none" stroke="#FFE2A8" stroke-opacity=".7" stroke-width="1"/><ellipse cx="-3.5" cy="-4" rx="3.5" ry="2.2" fill="#fff" opacity=".8"/></g>
+
+  <!-- R1 · Neurona de cobre: soma = pad, dendritas = pistas, axón termina en el LED -->
+  <symbol id="r-neuron" viewBox="0 0 200 200">
+    <g filter="url(#drop)"><g filter="url(#bevel)" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M86 86L62 62H32M62 62V36M114 86L138 62V32M138 62H168M80 108H44L30 122M120 108L144 132H170M100 124V150L120 170"/>
+    </g></g>
+    <path class="spark" d="M32 62H62L86 86" fill="none" stroke="#FFE7B0" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+    <use href="#via" x="32" y="62"/><use href="#via" x="62" y="36"/><use href="#via" x="138" y="32"/><use href="#via" x="168" y="62"/><use href="#via" x="30" y="122"/><use href="#via" x="170" y="132"/>
+    <g filter="url(#drop)"><circle cx="100" cy="100" r="25" fill="url(#gold)" filter="url(#bevel)"/></g>
+    <circle cx="100" cy="100" r="17" fill="#0A0D0C"/>
+    <use href="#led" x="100" y="100"/>
+    <use href="#led" x="124" y="174" transform="translate(124 174) scale(.55) translate(-124 -174)"/>
+  </symbol>
+
+  <!-- R2 · Chip XB: un encapsulado real; una pista de entrada viene encendida -->
+  <symbol id="r-chip" viewBox="0 0 200 200">
+    <g fill="url(#goldV)" filter="url(#drop)">
+      <g id="pinsTop"><rect x="74" y="40" width="7" height="18" rx="1.5"/><rect x="89" y="40" width="7" height="18" rx="1.5"/><rect x="104" y="40" width="7" height="18" rx="1.5"/><rect x="119" y="40" width="7" height="18" rx="1.5"/></g>
+      <use href="#pinsTop" transform="translate(0 102)"/>
+      <use href="#pinsTop" transform="rotate(90 100 100) "/>
+      <use href="#pinsTop" transform="rotate(90 100 100) translate(0 102)"/>
+    </g>
+    <g fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#bevel)">
+      <path d="M77.5 40V26L64 12M122.5 40V20M92.5 160V178M107.5 160V170L122 184M40 77.5H22M160 122.5H178M40 122.5H26L14 134M160 92.5H172L186 78"/>
+    </g>
+    <path class="spark" d="M64 12L77.5 26V40" fill="none" stroke="#FFE7B0" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+    <use href="#via" x="64" y="12" transform="translate(64 12) scale(.8) translate(-64 -12)"/><use href="#via" x="122.5" y="20" transform="translate(122.5 20) scale(.8) translate(-122.5 -20)"/>
+    <use href="#via" x="122" y="184" transform="translate(122 184) scale(.8) translate(-122 -184)"/><use href="#via" x="14" y="134" transform="translate(14 134) scale(.8) translate(-14 -134)"/>
+    <use href="#via" x="186" y="78" transform="translate(186 78) scale(.8) translate(-186 -78)"/>
+    <rect x="58" y="58" width="84" height="84" rx="9" fill="url(#ceramic)" filter="url(#drop)"/>
+    <rect x="58.5" y="58.5" width="83" height="83" rx="8.5" fill="none" stroke="#ffffff" stroke-opacity=".12"/>
+    <rect x="58" y="58" width="84" height="84" rx="9" filter="url(#grain)" opacity=".9"/>
+    <text x="100" y="111" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" font-size="30" letter-spacing="-1.5" fill="#C9D1D6" fill-opacity=".85">xb</text>
+    <use href="#led" x="72" y="72" transform="translate(72 72) scale(.5) translate(-72 -72)"/>
+  </symbol>
+
+  <!-- R3 · Nodo X metalizado: el símbolo A de la opción 1 fabricado en oro sobre placa -->
+  <symbol id="r-x" viewBox="0 0 200 200">
+    <g filter="url(#drop)"><g filter="url(#bevel)" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M81 81L62 62V30M119 81L138 62H170M119 119L138 138V170M81 119L62 138H30"/>
+    </g></g>
+    <path class="spark" d="M62 30V62L81 81" fill="none" stroke="#FFE7B0" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+    <use href="#via" x="62" y="19" transform="translate(62 19) scale(1.35) translate(-62 -19)"/><use href="#via" x="181" y="62" transform="translate(181 62) scale(1.35) translate(-181 -62)"/>
+    <use href="#via" x="138" y="181" transform="translate(138 181) scale(1.35) translate(-138 -181)"/><use href="#via" x="19" y="138" transform="translate(19 138) scale(1.35) translate(-19 -138)"/>
+    <use href="#led" x="100" y="100" transform="translate(100 100) scale(1.35) translate(-100 -100)"/>
+  </symbol>
+
+  <!-- Versiones planas (para tamaños pequeños, una tinta, bordado) -->
+  <symbol id="f-neuron" viewBox="0 0 200 200"><g fill="none" stroke="var(--gold)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M86 86L62 62H32M62 62V36M114 86L138 62V32M138 62H168M80 108H44L30 122M120 108L144 132H170M100 124V150L120 170"/></g><circle cx="100" cy="100" r="22" fill="none" stroke="var(--gold)" stroke-width="9"/><circle cx="100" cy="100" r="9" fill="var(--led)"/></symbol>
+  <symbol id="f-chip" viewBox="0 0 200 200"><rect x="52" y="52" width="96" height="96" rx="14" fill="none" stroke="var(--gold)" stroke-width="10"/><g stroke="var(--gold)" stroke-width="10" stroke-linecap="round"><path d="M80 52V24M120 52V24M80 148V176M120 148V176M52 80H24M52 120H24M148 80H176M148 120H176"/></g><circle cx="80" cy="80" r="10" fill="var(--led)"/></symbol>
+  <symbol id="f-x" viewBox="0 0 200 200"><g fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M81 81L62 62V24M119 81L138 62H176M119 119L138 138V176M81 119L62 138H24"/></g><circle cx="100" cy="100" r="15" fill="var(--led)"/></symbol>
+
+  <!-- Placa de fondo: pistas finas y vías de relleno -->
+  <pattern id="traces" width="120" height="120" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke="#15264D" stroke-width="1.4"><path d="M0 20H40L60 40V120M80 0V30L100 50H120M0 90H30L50 70H90"/></g>
+    <g fill="#1A2E5C"><circle cx="60" cy="40" r="2.5"/><circle cx="100" cy="50" r="2.5"/><circle cx="50" cy="70" r="2.5"/></g>
+  </pattern>
+</defs>
+</svg>
+
+<header class="wrap hero">
+  <div>
+    <span class="eyebrow">xbstack.io · Manual de marca · Realista · Azul marino</span>
+    <h1>Hecho de oro, <em>noche</em> y luz</h1>
+    <p>La misma idea de red que atrae oportunidades, ahora fabricada: pistas en oro sobre una placa azul marino profundo, vías metalizadas y un LED ámbar que se enciende cuando llega el lead. Cada símbolo tiene además una versión plana para tamaños pequeños.</p>
+  </div>
+  <div class="board pcb stage" style="aspect-ratio:4/3">
+    <svg class="bg" aria-hidden="true"><rect width="100%" height="100%" fill="url(#traces)"/><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+    <canvas class="live" aria-hidden="true"></canvas><svg class="real" viewBox="0 0 200 200" role="img" aria-label="Neurona de cobre XBStack" style="width:62%;height:82%"><use href="#r-neuron"/></svg>
+  </div>
+</header>
+
+<main>
+<section><div class="wrap">
+  <span class="eyebrow">01 · Símbolos</span>
+  <h2>Tres piezas físicas</h2>
+  <p class="lead">Arriba, la versión realista para web, redes, video y presentaciones. Abajo de cada una, su versión plana: es la que se usa en favicon, sellos, bordado y cualquier tamaño menor a 48 px.</p>
+  <div class="marks" id="marks"></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">02 · Materiales</span>
+  <h2>Oro sobre <em>marino</em></h2>
+  <p class="lead">Los colores salen de materiales reales de una placa electrónica. El oro es la red; el ámbar del LED es el lead y aparece una sola vez por pieza.</p>
+  <div class="pal">
+    <div class="chip"><div style="background:radial-gradient(ellipse at 50% 40%,#0C1A3A,#060D1F 75%)"></div><p>Marino noche<span>#060D1F · placa</span></p></div>
+    <div class="chip"><div style="background:#03060D"></div><p>Abismo<span>#03060D · base web</span></p></div>
+    <div class="chip"><div style="background:#15264D"></div><p>Pista de fondo<span>#15264D · tramas</span></p></div>
+    <div class="chip"><div style="background:linear-gradient(135deg,#F8E3A3,#D9A94A 40%,#F3D27E 60%,#9C6B22)"></div><p>Oro ENIG<span>#E9C46A · red</span></p></div>
+    <div class="chip"><div style="background:radial-gradient(circle at 40% 35%,#FFF6DC,#FFC266 35%,#F08A1C 80%)"></div><p>LED ámbar<span>#FFB347 · lead</span></p></div>
+    <div class="chip"><div style="background:linear-gradient(135deg,#2B3238,#0A0D10)"></div><p>Cerámica<span>#14191D · paneles</span></p></div>
+    <div class="chip"><div style="background:#F3F1EC"></div><p>Papel<span>#F3F1EC · impresos</span></p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">03 · Aplicaciones</span>
+  <h2>En uso</h2>
+  <div class="apps" id="apps"></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">04 · Movimiento</span>
+  <h2>Cómo se mueven las <em>partículas</em></h2>
+  <p class="lead">Cada partícula es una señal de un posible cliente. Nace en el borde de la placa, recorre las pistas como lo haría la corriente y termina en el LED. Cuando llega, el núcleo pulsa: es un lead calificado.</p>
+  <div class="motion pcb" id="motion"><svg class="bg" aria-hidden="true"><rect width="100%" height="100%" fill="url(#traces)"/><rect width="100%" height="100%" filter="url(#grain)"/></svg><canvas class="live" aria-hidden="true"></canvas><svg class="real" viewBox="0 0 200 200" role="img" aria-label="Neurona XBStack recibiendo señales"><use href="#r-neuron"/></svg></div>
+  <div class="ctrl" role="group" aria-label="Ritmo de la animación">
+    <button data-rate=".4">Calma</button><button data-rate="1" aria-pressed="true">Normal</button><button data-rate="2.2">Campaña activa</button>
+  </div>
+  <div class="steps">
+    <div><h3>1 · Origen</h3><p>Aparece en un borde: un clic, un formulario o un mensaje. Brilla tenue, todavía es una señal fría.</p></div>
+    <div><h3>2 · Recorrido</h3><p>Avanza solo en rectas y diagonales de 45°, como la corriente en una placa real. Deja una estela dorada corta.</p></div>
+    <div><h3>3 · Atracción</h3><p>Acelera al acercarse al núcleo y gana brillo. Es el sistema calificando al prospecto.</p></div>
+    <div><h3>4 · Llegada</h3><p>Al tocar el LED se abre un anillo de luz ámbar. Ese pulso es la reunión agendada.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">05 · Comparación</span>
+  <h2>Opción 1 plana o Opción 2 realista</h2>
+  <div class="compare">
+    <div><h3>Opción 2 gana en</h3><ul><li>Primera impresión: se ve premium y tangible.</li><li>Portadas, hero de la web, video y anuncios.</li><li>Se diferencia de las agencias con logos planos.</li></ul></div>
+    <div><h3>Cuidado con</h3><ul><li>Necesita siempre su versión plana para tamaños chicos.</li><li>Más difícil de imprimir en una tinta.</li><li>Lo ideal es combinarlas: realista en hero y redes, plana en todo lo demás.</li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<script>
+const M=[
+  {id:'neuron',name:'R1 · Neurona de cobre',idea:'El soma es un pad de soldadura, las dendritas son pistas que terminan en vías y el axón lleva la señal a un segundo LED. Una chispa viaja por una dendrita hasta el núcleo.'},
+  {id:'chip',name:'R2 · Chip XB',idea:'Un encapsulado con "xb" grabado. El LED del pin 1 se enciende y una pista de entrada llega con la chispa. Es el más corporativo y el que mejor dice "ingeniería".'},
+  {id:'x',name:'R3 · Nodo X metalizado',idea:'El símbolo A de la opción 1, fabricado en oro sobre placa. Mantiene la coherencia si quieres usar ambos estilos a la vez.'}
+];
+const word='<span class="word">xbstack<i class="dot"></i><span class="tld">io</span></span>';
+const board=`<svg class="bg" aria-hidden="true"><rect width="100%" height="100%" fill="url(#traces)"/><rect width="100%" height="100%" filter="url(#grain)"/></svg>`;
+document.getElementById('marks').innerHTML=M.map(m=>`
+  <article class="card">
+    <div class="stage pcb">${board}<svg class="real" viewBox="0 0 200 200" role="img" aria-label="${m.name}"><use href="#r-${m.id}"/></svg></div>
+    <div class="meta"><h3>${m.name}</h3><p>${m.idea}</p>
+      <div class="flat"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#f-${m.id}"/></svg>${word}<span class="cap" style="margin:0 0 0 auto">plana</span></div>
+    </div>
+  </article>`).join('');
+document.getElementById('apps').innerHTML=`
+  <div><div class="tile pcb">${board}<div class="lock"><svg viewBox="0 0 200 200"><use href="#r-neuron"/></svg>${word}</div></div><p class="cap">Hero web y portada de redes · realista</p></div>
+  <div><div class="tile light"><div class="lock"><svg viewBox="0 0 200 200" style="--gold:#8A6420"><use href="#f-neuron"/></svg>${word}</div></div><p class="cap">Documentos y propuestas · plana sobre papel</p></div>
+  <div><div class="tile" style="background:#070D1C;display:flex;gap:18px;justify-content:center">${M.map(m=>`<div class="icon pcb">${board}<svg viewBox="0 0 200 200" style="position:relative"><use href="#r-${m.id}"/></svg></div>`).join('')}</div><p class="cap">Ícono de app y avatar · 96 px</p></div>`;
+
+/* Partículas: nacen en un borde, viajan por rectas y diagonales de 45° hasta el centro, aceleran y encienden el LED */
+let rate=1;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function live(cv){
+  const ctx=cv.getContext('2d');let W,H,cx,cy,ps=[],rings=[];
+  function size(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);cx=W/2;cy=H/2}
+  function spawn(){
+    const side=Math.random()*4|0,u=Math.random();
+    const x=side===0?0:side===1?W:u*W, y=side===2?0:side===3?H:u*H;
+    // ruta tipo PCB: tramo recto hasta alinear la diagonal, luego 45° al centro
+    const dx=cx-x,dy=cy-y,ax=Math.abs(dx),ay=Math.abs(dy);
+    const k=ax>ay?{x:x+Math.sign(dx)*(ax-ay),y}:{x,y:y+Math.sign(dy)*(ay-ax)};
+    const pts=[{x,y},k,{x:cx,y:cy}],L=Math.hypot(k.x-x,k.y-y)+Math.hypot(cx-k.x,cy-k.y);
+    ps.push({pts,L,d:0,v:.35+Math.random()*.35,trail:[]});
+  }
+  function at(p,d){const a=p.pts,l1=Math.hypot(a[1].x-a[0].x,a[1].y-a[0].y);
+    if(d<=l1){const t=l1?d/l1:1;return{x:a[0].x+(a[1].x-a[0].x)*t,y:a[0].y+(a[1].y-a[0].y)*t}}
+    const l2=p.L-l1,t=Math.min(1,(d-l1)/l2);return{x:a[1].x+(a[2].x-a[1].x)*t,y:a[1].y+(a[2].y-a[1].y)*t}}
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    if(!still&&Math.random()<.035*rate&&ps.length<22)spawn();
+    ctx.globalCompositeOperation='lighter';
+    ps=ps.filter(p=>{
+      const prog=p.d/p.L;p.d+=p.v*rate*(1+prog*prog*3.2);
+      const q=at(p,p.d);p.trail.push(q);if(p.trail.length>14)p.trail.shift();
+      for(let i=1;i<p.trail.length;i++){const a=p.trail[i-1],b=p.trail[i];ctx.strokeStyle=`rgba(233,196,106,${(i/p.trail.length)*(.18+prog*.55)})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+      const r=2+prog*3.5,g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,r*4);
+      g.addColorStop(0,'rgba(255,246,220,'+(.55+prog*.45)+')');g.addColorStop(.3,'rgba(255,194,102,'+(.35+prog*.4)+')');g.addColorStop(1,'rgba(255,179,71,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,r*4,0,7);ctx.fill();
+      if(p.d>=p.L){rings.push({r:8,a:.9});return false}return true});
+    rings=rings.filter(o=>{o.r+=1.6*rate;o.a*=.95;ctx.strokeStyle=`rgba(255,179,71,${o.a})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,o.r,0,7);ctx.stroke();return o.a>.03});
+    ctx.globalCompositeOperation='source-over';
+    if(!still)requestAnimationFrame(frame);
+  }
+  size();addEventListener('resize',size);
+  if(still){for(let i=0;i<10;i++){spawn();ps[i].d=ps[i].L*(.3+i*.06)}}
+  frame();
+}
+document.querySelectorAll('canvas.live').forEach(live);
+document.querySelector('.ctrl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rate=+b.dataset.rate;document.querySelectorAll('.ctrl button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+</script>

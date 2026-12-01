@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/xavier-buenano.jpeg';
+const decisions = [
+  ['Medimos en reuniones, no en clics.', 'Si una campaña no produce conversaciones con compradores reales, no la defendemos.'],
+  ['Quien diseña la estrategia también la construye.', 'Pauta, automatización y medición las hace el mismo equipo, para que nada se pierda entre proveedores.'],
+  ['Todo queda en tu poder.', 'Cuentas, flujos y datos se documentan y son tuyos, trabajemos juntos o no.'],
+];
+---
+<section id="sobre-nosotros" class="bg-obsidian-900/50 py-28 md:py-40">
+  <div class="mx-auto max-w-6xl px-6">
+    <p class="text-center text-[15px] font-semibold text-cyan-400">Sobre nosotros</p>
+    <h2 class="mx-auto mt-4 max-w-3xl text-center text-3xl font-semibold leading-[1.09] text-white sm:text-[44px]">Empezamos por la llamada <span class="lux">que nunca ocurrió.</span></h2>
+    <p class="mx-auto mt-8 max-w-2xl text-center text-lg leading-relaxed text-slate-400">Durante años vimos el mismo patrón en empresas de servicios: invertían en pauta, recibían contactos y, aun así, el equipo comercial no tenía reuniones. El problema casi nunca era el anuncio. Era lo que pasaba después: horas sin respuesta, vendedores llamando a quien no podía comprar y ninguna forma de saber qué campaña trajo la venta.</p>
+    <p class="mx-auto mt-4 max-w-2xl text-center text-lg leading-relaxed text-white">XBStack existe para cerrar ese espacio. Tomamos tres decisiones desde el inicio:</p>
+
+    <div class="mt-16 grid gap-4 md:grid-cols-3">
+      {decisions.map(([h, p]) => (
+        <div class="rounded-3xl bg-obsidian-950 p-8 ring-1 ring-white/5">
+          <h3 class="text-xl font-semibold text-white">{h}</h3>
+          <p class="mt-3 text-[15px] leading-relaxed text-slate-400">{p}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-4 grid items-center gap-10 rounded-[28px] bg-obsidian-950 p-4 ring-1 ring-white/5 md:grid-cols-[260px_minmax(0,1fr)] md:p-5">
+      <div class="mx-auto w-full max-w-[260px] overflow-hidden rounded-[20px] bg-obsidian-900">
+        <Image src={portrait} alt="Xavier Buenaño, fundador de XBStack" widths={[400, 800]} sizes="(min-width: 768px) 420px, 90vw" quality={80} class="aspect-[4/5] w-full object-cover object-top" />
+      </div>
+      <div class="px-4 pb-6 md:px-6 md:pb-0">
+        <p class="text-[15px] font-semibold text-slate-400">Lo que aprendimos</p>
+        <p class="mt-4 text-xl leading-relaxed text-white">Un contacto respondido en minutos vale más que uno barato. Y un sistema que el cliente no entiende termina abandonado, por eso cada implementación incluye un tablero que tu equipo puede leer sin nosotros.</p>
+        <p class="mt-6 text-[15px] leading-relaxed text-slate-400">Todavía somos un equipo pequeño, y lo preferimos así: cada cuenta la atiende directamente quien la construyó.</p>
+        <p class="mt-8 border-t border-white/5 pt-6 text-sm text-slate-500"><b class="font-semibold text-white">Xavier Buenaño</b> · Fundador. Marketing digital (UNIR), desarrollo full stack (UCACUE) y más de diez años operando adquisición para empresas B2B en Ecuador y la región.</p>
+      </div>
+    </div>
+  </div>
+</section>
