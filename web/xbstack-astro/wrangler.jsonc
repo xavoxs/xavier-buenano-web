@@ -11,5 +11,7 @@
     { "pattern": "xbstack.io", "custom_domain": true },
     { "pattern": "www.xbstack.io", "custom_domain": true }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Requerido por "npx wrangler preview" en los builds de ramas (PRs)
+  "previews": {}
 }
