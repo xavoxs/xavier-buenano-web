@@ -1,28 +1,79 @@
 ---
+// Precios "desde": la cotización final se confirma en el diagnóstico.
+// Límites de uso de IA, mensajería de WhatsApp y adicionales van en la propuesta, no aquí.
 const plans = [
-  { n: 'Growth', price: '$750', d: 'Flujo constante y medible de reuniones para empresas de servicios.', f: ['Meta Ads, Google Ads o TikTok Ads (un canal)', '1 landing optimizada', 'Formulario → CRM + alerta WhatsApp', 'GTM + GA4', 'Dashboard en tiempo real'], hot: false },
-  { n: 'Scale + IA', price: '$1,150', d: 'Captación multicanal, pre-calificación con IA y atribución Server-Side.', f: ['Meta + Google + TikTok + Retargeting', 'Hasta 3 landings segmentadas', 'Agente IA en WhatsApp que agenda', 'Meta CAPI + TikTok Events API + Enhanced Conversions', 'n8n, CRM u Odoo'], hot: true },
+  {
+    n: 'Growth', d: 'Para empresas de servicios que quieren un flujo constante de reuniones.',
+    setup: '$990', split: 'o 2 pagos de $495', monthly: '$590',
+    f: ['Anuncios en 1 canal: Meta, Google o TikTok', '1 página que convierte visitas en prospectos', 'Aviso inmediato a tu WhatsApp por cada prospecto', 'Cada prospecto en tu CRM, con el anuncio que lo trajo', 'Panel de resultados en vivo'],
+    cta: 'Agendar diagnóstico', hot: false,
+  },
+  {
+    n: 'Scale + IA', d: 'Para escalar en varios canales y atender primero a los mejores.',
+    setup: '$2.490', split: 'o 3 pagos de $830', monthly: '$1.090',
+    f: ['Meta + Google + TikTok, con remarketing', 'Hasta 3 páginas, una por servicio', 'Asistente que responde, califica y agenda 24/7', 'Detecta quién está listo para comprar', 'Sabes qué anuncio trae cada venta y tus anuncios aprenden de ella', 'Se conecta con el CRM que ya usas'],
+    cta: 'Agendar diagnóstico', hot: true,
+  },
+  {
+    n: 'A medida', d: 'Para empresas con varias sedes, marcas o sistemas propios.',
+    setup: null, split: null, monthly: null,
+    f: ['Todo lo de Scale + IA', 'Sitio web completo', 'Integración con tu CRM, ERP o sistema propio', 'Reglas de calificación a tu medida', 'Reportes a medida para tu equipo'],
+    cta: 'Hablar de mi caso', hot: false,
+  },
 ];
+const steps = ['Diagnóstico gratis (15 min)', 'Implementación', 'Operación mensual'];
 ---
 <section id="planes" class="py-28 md:py-40">
-  <div class="mx-auto max-w-5xl px-6">
-    <h2 class="text-center text-3xl font-semibold leading-[1.09] text-white sm:text-[44px]">Llave en mano.<br /><span class="text-slate-500">Sin contratos eternos.</span></h2>
-    <p class="mx-auto mt-6 max-w-md text-center text-slate-400">Setup inicial único y luego operación mensual basada en datos.</p>
-    <div class="mt-16 grid gap-4 md:grid-cols-2">
+  <div class="mx-auto max-w-6xl px-6">
+    <h2 class="text-center text-3xl font-semibold leading-[1.09] text-white sm:text-[44px]">Empieza desde $990.<br /><span class="text-slate-500">Funcionando en 30 días o te devolvemos tu dinero.</span></h2>
+
+    <ol class="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[14px] text-slate-300">
+      {steps.map((s, i) => (
+        <>
+          {i > 0 && <span class="text-slate-600" aria-hidden="true">→</span>}
+          <li class="flex items-center gap-2"><span class="grid h-6 w-6 place-items-center rounded-full bg-cyan-400/15 text-xs font-bold text-cyan-300">{i + 1}</span>{s}</li>
+        </>
+      ))}
+    </ol>
+
+    <div class="mt-14 grid gap-4 lg:grid-cols-3">
       {plans.map((p) => (
-        <div class={`flex flex-col rounded-3xl p-8 ${p.hot ? 'bg-obsidian-850 ring-1 ring-cyan-400/40' : 'bg-obsidian-900'}`}>
+        <div class={`flex flex-col rounded-3xl p-8 ${p.hot ? 'order-first bg-obsidian-850 ring-1 ring-cyan-400/50 lg:order-none' : 'bg-obsidian-900'}`}>
           <div class="flex items-center justify-between">
             <h3 class="text-xl font-semibold text-white">{p.n}</h3>
             {p.hot && <span class="rounded-full bg-cyan-400/15 px-3 py-1 text-xs font-semibold text-cyan-300">Más solicitado</span>}
           </div>
-          <p class="mt-2 text-[15px] text-slate-400">{p.d}</p>
-          <p class="mt-8"><span class="font-display text-5xl font-semibold tracking-tight text-white">{p.price}</span> <span class="text-sm text-slate-500">USD / mes</span></p>
-          <ul class="mt-8 space-y-3 text-[15px] text-slate-300">
-            {p.f.map((x) => <li class="flex gap-3"><span class="text-cyan-400">✓</span>{x}</li>)}
+          <p class="mt-2 min-h-[3rem] text-[15px] text-slate-400">{p.d}</p>
+
+          <div class="mt-6 border-y border-white/5 py-5">
+            {p.setup ? (
+              <>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Implementación</p>
+                <p class="mt-1"><span class="text-sm text-slate-400">desde </span><span class="font-display text-4xl font-semibold tracking-tight text-white">{p.setup}</span></p>
+                <p class="text-sm text-slate-400">{p.split}</p>
+                <p class="mt-4 text-[15px] text-slate-300">+ desde <span class="font-semibold text-white">{p.monthly}</span> / mes</p>
+              </>
+            ) : (
+              <>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Inversión</p>
+                <p class="mt-1 font-display text-3xl font-semibold tracking-tight text-white">Según tu alcance</p>
+                <p class="mt-1 text-sm text-slate-400">La definimos juntos en el diagnóstico.</p>
+              </>
+            )}
+          </div>
+
+          <ul class="mt-6 space-y-3 text-[15px] text-slate-300">
+            {p.f.map((x) => <li class="flex gap-3"><span class="text-cyan-400" aria-hidden="true">✓</span>{x}</li>)}
           </ul>
-          <a href="#auditoria" class={`mt-10 rounded-full py-3 text-center text-[15px] font-semibold transition-colors ${p.hot ? 'bg-cyan-400 text-obsidian-950 hover:bg-cyan-300' : 'bg-white/[0.06] text-white hover:bg-white/10'}`}>Empezar con {p.n}</a>
+          <a href="#auditoria" class={`mt-auto block rounded-full py-3 text-center text-[15px] font-semibold transition-colors ${p.hot ? 'bg-cyan-400 text-obsidian-950 hover:bg-cyan-300' : 'bg-white/[0.06] text-white hover:bg-white/10'}`} style="margin-top:2.5rem">{p.cta}</a>
         </div>
       ))}
+    </div>
+
+    <div class="mx-auto mt-10 max-w-3xl space-y-2 text-center text-sm text-slate-500">
+      <p>Tu precio final lo confirmamos en el diagnóstico gratis, según tus canales y tu volumen.</p>
+      <p>La inversión en anuncios no está incluida. Permanencia mínima de 3 meses; después, sin contrato.</p>
+      <p class="pt-2 text-slate-400">¿Necesitas un sitio web completo o integrar tu CRM/ERP? <a href="#webs" class="font-semibold text-cyan-400 hover:text-cyan-300">Lo sumamos a tu plan →</a></p>
     </div>
   </div>
 </section>
