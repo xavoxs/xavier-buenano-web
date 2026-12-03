@@ -1,0 +1,25 @@
+---
+// Fondo digital de toda la landing: dos ramas de circuito en el borde derecho, fijas al hacer scroll.
+// Muy tenue (encima de las secciones, sin capturar clics). Oculto en pantallas pequeñas.
+const A = 'M200 0 V120 L150 170 V330 L110 370 V560 L160 610 V900';
+const B = 'M200 260 L170 290 V450 L200 480 M150 330 H90 L60 360 V520 M110 560 H70 L40 590 V760 L80 800 V900';
+---
+<svg class="circuit-rail pointer-events-none fixed right-0 top-0 z-30 hidden h-screen w-[200px] lg:block" viewBox="0 0 200 900" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+  <g stroke="#C8902F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <path id="cr-a" d={A} />
+    <path id="cr-b" d={B} />
+    <rect x="128" y="200" width="44" height="30" rx="2" fill="none" />
+    <path d="M136 200v-5M144 200v-5M152 200v-5M160 200v-5M136 230v5M144 230v5M152 230v5M160 230v5" />
+  </g>
+  <g fill="none" stroke="#C8902F" stroke-width="1.2">
+    {[[150,170],[150,330],[110,370],[110,560],[160,610],[90,330],[60,520],[70,560],[40,760],[200,480]].map(([x, y]) => <circle cx={x} cy={y} r="3" />)}
+  </g>
+  <g class="cr-pulse" fill="#E9C46A">
+    <rect x="-2" y="-2" width="4" height="4"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#cr-a" /></animateMotion></rect>
+    <rect x="-2" y="-2" width="4" height="4"><animateMotion dur="12s" begin="3s" repeatCount="indefinite"><mpath href="#cr-b" /></animateMotion></rect>
+  </g>
+</svg>
+<style>
+  .circuit-rail { opacity: .14; }
+  @media (prefers-reduced-motion: reduce) { .cr-pulse { display: none; } }
+</style>

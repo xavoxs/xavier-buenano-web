@@ -1,4 +1,5 @@
 ---
+import Particles from './Particles.astro';
 const g = '#E9C46A';
 // Escena "flujo de leads": anuncio → intención → agenda (alto valor) o seguimiento (curiosos);
 // cada agenda llena devuelve una señal al anuncio y sube la proporción de leads de alto valor. Datos de ejemplo.
@@ -8,12 +9,13 @@ const W = 520, H = 420;
 <section id="hero" class="relative overflow-hidden bg-[#F7F8FB] pt-28 pb-20 text-slate-900 md:pt-36 md:pb-24">
   <div class="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-cyan-300/30 blur-3xl"></div>
   <div class="pointer-events-none absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-sky-200/40 blur-3xl"></div>
+  <Particles target="#hero-led" tone="light" />
 
   <div class="relative mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-12 lg:items-center">
     <div class="lg:col-span-6">
       <h1 class="m-in text-[42px] leading-[1.04] font-semibold tracking-[-0.03em] sm:text-6xl lg:text-[64px]">
         Sistemas
-        <span class="chip m-pop" style="--d:.35s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke={g} stroke-width="2.2" stroke-linecap="round"><path d="M4 12h5l3-6 3 12 3-6h2"/></svg></span>
+        <span id="hero-led" class="chip m-pop" style="--d:.35s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke={g} stroke-width="2.2" stroke-linecap="round"><path d="M4 12h5l3-6 3 12 3-6h2"/></svg></span>
         que llenan tu calendario con reuniones
         <span class="lux lux-light">que cierran.</span>
       </h1>

@@ -1,9 +1,10 @@
 ---
 // Circuito de la marca: pistas tenues en ángulos rectos y a 45° con vías metalizadas.
 // Las partículas (leads) recorren esas pistas desde el borde hasta el objetivo (el LED del titular), aceleran y abren un anillo ámbar al llegar.
-const { target = '', class: cls = '' } = Astro.props;
+// tone="light": versión para fondo claro (sin mezcla aditiva, oro más oscuro y más tenue)
+const { target = '', class: cls = '', tone = 'dark' } = Astro.props;
 ---
-<canvas class:list={['xb-particles pointer-events-none absolute inset-0 h-full w-full', cls]} data-target={target} aria-hidden="true"></canvas>
+<canvas class:list={['xb-particles pointer-events-none absolute inset-0 h-full w-full', cls]} data-target={target} data-tone={tone} aria-hidden="true"></canvas>
 <script>
   type P = { x: number; y: number };
   type Path = { pts: P[]; acc: number[]; L: number };
@@ -33,14 +34,16 @@ const { target = '', class: cls = '' } = Astro.props;
     const ctx = cv.getContext('2d')!;
     const board = document.createElement('canvas'), bctx = board.getContext('2d')!;
     const tgt = cv.dataset.target ? document.querySelector<HTMLElement>(cv.dataset.target) : null;
+    const light = cv.dataset.tone === 'light';
+    const gold = light ? '176,122,42' : '233,196,106', viaFill = light ? '#F7F8FB' : '#03060D', k = light ? 0.28 : 1;
     let W = 0, H = 0, c: P = { x: 0, y: 0 }, on = true, dpr = 1;
     let paths: Path[] = [], ps: any[] = [], rings: any[] = [], flashes: any[] = [];
 
     const drawBoard = () => {
       board.width = W * dpr; board.height = H * dpr; bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       bctx.lineCap = 'round'; bctx.lineJoin = 'round';
-      const via = (q: P, a: number) => { bctx.fillStyle = '#03060D'; bctx.strokeStyle = `rgba(233,196,106,${a})`; bctx.lineWidth = 1.2; bctx.beginPath(); bctx.arc(q.x, q.y, 3, 0, 7); bctx.fill(); bctx.stroke(); };
-      const trace = (pts: P[], a: number) => { bctx.strokeStyle = `rgba(233,196,106,${a})`; bctx.lineWidth = 1.2; bctx.beginPath(); pts.forEach((q, i) => (i ? bctx.lineTo(q.x, q.y) : bctx.moveTo(q.x, q.y))); bctx.stroke(); };
+      const via = (q: P, a: number) => { bctx.fillStyle = viaFill; bctx.strokeStyle = `rgba(${gold},${a * k})`; bctx.lineWidth = 1.2; bctx.beginPath(); bctx.arc(q.x, q.y, 3, 0, 7); bctx.fill(); bctx.stroke(); };
+      const trace = (pts: P[], a: number) => { bctx.strokeStyle = `rgba(${gold},${a * k})`; bctx.lineWidth = 1.2; bctx.beginPath(); pts.forEach((q, i) => (i ? bctx.lineTo(q.x, q.y) : bctx.moveTo(q.x, q.y))); bctx.stroke(); };
       // Pistas decorativas sueltas (no llevan partículas) para que se lea como placa
       for (let i = 0; i < Math.round((W * H) / 26000); i++) {
         const a = { x: snap(Math.random() * W), y: snap(Math.random() * H) };
@@ -48,6 +51,19 @@ const { target = '', class: cls = '' } = Astro.props;
         const b = Math.random() < 0.5 ? { x: a.x + sx * n1, y: a.y } : { x: a.x, y: a.y + sy * n1 };
         const e = { x: b.x + sx * n2, y: b.y + sy * n2 };
         trace([a, b, e], 0.07); via(a, 0.12); via(e, 0.12);
+      }
+      if (light) {
+        // rejilla de puntos tipo placa
+        bctx.fillStyle = `rgba(${gold},${0.10 * k})`;
+        for (let x = G / 2; x < W; x += G / 2) for (let y = G / 2; y < H; y += G / 2) bctx.fillRect(x - 0.5, y - 0.5, 1, 1);
+        // chips (IC) con pines
+        for (let i = 0; i < Math.round((W * H) / 220000); i++) {
+          const w = G * (2 + ((Math.random() * 2) | 0)), h = G * (1 + ((Math.random() * 2) | 0));
+          const x = snap(Math.random() * (W - w)), y = snap(Math.random() * (H - h));
+          bctx.strokeStyle = `rgba(${gold},${0.22 * k})`; bctx.fillStyle = viaFill; bctx.lineWidth = 1;
+          bctx.strokeRect(x + 0.5, y + 0.5, w, h);
+          for (let px = x + 8; px < x + w - 4; px += 8) { bctx.beginPath(); bctx.moveTo(px, y); bctx.lineTo(px, y - 5); bctx.moveTo(px, y + h); bctx.lineTo(px, y + h + 5); bctx.stroke(); }
+        }
       }
       // Pistas principales hacia el LED
       paths.forEach((p) => { trace(p.pts, 0.13); via(p.pts[0], 0.22); via(p.pts[1], 0.18); });
@@ -78,24 +94,25 @@ const { target = '', class: cls = '' } = Astro.props;
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(board, 0, 0, W, H);
       if (!still && Math.random() < 0.05 && ps.length < 18) spawn();
-      ctx.globalCompositeOperation = 'lighter';
+      if (!light) ctx.globalCompositeOperation = 'lighter';
       // la vía de salida se enciende al soltar un lead
-      flashes = flashes.filter((f) => { f.a *= 0.94; ctx.fillStyle = `rgba(255,179,71,${f.a})`; ctx.beginPath(); ctx.arc(f.q.x, f.q.y, 3, 0, 7); ctx.fill(); return f.a > 0.03; });
+      flashes = flashes.filter((f) => { f.a *= 0.94; ctx.fillStyle = `rgba(255,179,71,${f.a * k})`; ctx.beginPath(); ctx.arc(f.q.x, f.q.y, 3, 0, 7); ctx.fill(); return f.a > 0.03; });
       ps = ps.filter((p) => {
         const prog = p.d / p.path.L; p.d += p.v * (1 + prog * prog * 3);
         const q = pointAt(p.path, p.d); p.trail.push(q); if (p.trail.length > 18) p.trail.shift();
         for (let i = 1; i < p.trail.length; i++) {
           const a = p.trail[i - 1], b = p.trail[i];
-          ctx.strokeStyle = `rgba(233,196,106,${(i / p.trail.length) * (0.2 + prog * 0.5)})`;
+          ctx.strokeStyle = `rgba(${gold},${(i / p.trail.length) * (0.2 + prog * 0.5) * k})`;
           ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
         const r = 1.6 + prog * 2.6, g = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 4);
-        g.addColorStop(0, `rgba(255,246,220,${0.55 + prog * 0.45})`); g.addColorStop(0.3, `rgba(255,194,102,${0.3 + prog * 0.4})`); g.addColorStop(1, 'rgba(255,179,71,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, r * 4, 0, 7); ctx.fill();
+        g.addColorStop(0, `rgba(${light ? '217,169,74' : '255,246,220'},${(0.55 + prog * 0.45) * k})`); g.addColorStop(0.3, `rgba(255,194,102,${(0.3 + prog * 0.4) * k})`); g.addColorStop(1, 'rgba(255,179,71,0)');
+        if (light) { const z = 2 + prog * 2; ctx.fillStyle = `rgba(${gold},${(0.6 + prog * 0.4) * k * 1.6})`; ctx.fillRect(q.x - z, q.y - z, z * 2, z * 2); }
+        else { ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, r * 4, 0, 7); ctx.fill(); }
         if (p.d >= p.path.L) { rings.push({ r: 10, a: 0.7 }); return false; }
         return true;
       });
-      rings = rings.filter((o) => { o.r += 1.4; o.a *= 0.95; ctx.strokeStyle = `rgba(255,179,71,${o.a})`; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(c.x, c.y, o.r, 0, 7); ctx.stroke(); return o.a > 0.03; });
+      rings = rings.filter((o) => { o.r += 1.4; o.a *= 0.95; ctx.strokeStyle = `rgba(${gold},${o.a * k})`; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(c.x, c.y, o.r, 0, 7); ctx.stroke(); return o.a > 0.03; });
       ctx.globalCompositeOperation = 'source-over';
       if (!still && on) requestAnimationFrame(frame);
     };
