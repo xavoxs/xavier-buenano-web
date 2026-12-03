@@ -13,5 +13,7 @@
   ],
   "observability": { "enabled": true },
   // Requerido por "npx wrangler preview" en los builds de ramas (PRs)
-  "previews": {}
+  "previews": {},
+  // URL pública *.workers.dev para cada vista previa de PR
+  "preview_urls": true
 }
