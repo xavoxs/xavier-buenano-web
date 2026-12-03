@@ -35,7 +35,7 @@ const { target = '', class: cls = '', tone = 'dark' } = Astro.props;
     const board = document.createElement('canvas'), bctx = board.getContext('2d')!;
     const tgt = cv.dataset.target ? document.querySelector<HTMLElement>(cv.dataset.target) : null;
     const light = cv.dataset.tone === 'light';
-    const gold = light ? '176,122,42' : '233,196,106', viaFill = light ? '#F7F8FB' : '#03060D', k = light ? 0.55 : 1;
+    const gold = light ? '176,122,42' : '233,196,106', viaFill = light ? '#F7F8FB' : '#03060D', k = light ? 0.35 : 1;
     let W = 0, H = 0, c: P = { x: 0, y: 0 }, on = true, dpr = 1;
     let paths: Path[] = [], ps: any[] = [], rings: any[] = [], flashes: any[] = [];
 
