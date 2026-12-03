@@ -52,6 +52,19 @@ const { target = '', class: cls = '', tone = 'dark' } = Astro.props;
         const e = { x: b.x + sx * n2, y: b.y + sy * n2 };
         trace([a, b, e], 0.07); via(a, 0.12); via(e, 0.12);
       }
+      if (light) {
+        // rejilla de puntos tipo placa
+        bctx.fillStyle = `rgba(${gold},${0.10 * k})`;
+        for (let x = G / 2; x < W; x += G / 2) for (let y = G / 2; y < H; y += G / 2) bctx.fillRect(x - 0.5, y - 0.5, 1, 1);
+        // chips (IC) con pines
+        for (let i = 0; i < Math.round((W * H) / 220000); i++) {
+          const w = G * (2 + ((Math.random() * 2) | 0)), h = G * (1 + ((Math.random() * 2) | 0));
+          const x = snap(Math.random() * (W - w)), y = snap(Math.random() * (H - h));
+          bctx.strokeStyle = `rgba(${gold},${0.22 * k})`; bctx.fillStyle = viaFill; bctx.lineWidth = 1;
+          bctx.strokeRect(x + 0.5, y + 0.5, w, h);
+          for (let px = x + 8; px < x + w - 4; px += 8) { bctx.beginPath(); bctx.moveTo(px, y); bctx.lineTo(px, y - 5); bctx.moveTo(px, y + h); bctx.lineTo(px, y + h + 5); bctx.stroke(); }
+        }
+      }
       // Pistas principales hacia el LED
       paths.forEach((p) => { trace(p.pts, 0.13); via(p.pts[0], 0.22); via(p.pts[1], 0.18); });
     };
@@ -94,7 +107,8 @@ const { target = '', class: cls = '', tone = 'dark' } = Astro.props;
         }
         const r = 1.6 + prog * 2.6, g = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 4);
         g.addColorStop(0, `rgba(${light ? '217,169,74' : '255,246,220'},${(0.55 + prog * 0.45) * k})`); g.addColorStop(0.3, `rgba(255,194,102,${(0.3 + prog * 0.4) * k})`); g.addColorStop(1, 'rgba(255,179,71,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, r * 4, 0, 7); ctx.fill();
+        if (light) { const z = 2 + prog * 2; ctx.fillStyle = `rgba(${gold},${(0.6 + prog * 0.4) * k * 1.6})`; ctx.fillRect(q.x - z, q.y - z, z * 2, z * 2); }
+        else { ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, r * 4, 0, 7); ctx.fill(); }
         if (p.d >= p.path.L) { rings.push({ r: 10, a: 0.7 }); return false; }
         return true;
       });
