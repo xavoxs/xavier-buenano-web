@@ -4,28 +4,31 @@
 const plans = [
   {
     n: 'Growth', d: 'Para empresas de servicios que quieren un flujo constante de reuniones.',
-    setup: '$990', split: 'o 2 pagos de $495', monthly: '$590',
+    setup: 990, cuotas: 2, monthly: 590,
     f: ['Anuncios en 1 canal: Meta, Google o TikTok', '1 página que convierte visitas en prospectos', 'Aviso inmediato a tu WhatsApp por cada prospecto', 'Cada prospecto en tu CRM, con el anuncio que lo trajo', 'Panel de resultados en vivo'],
     cta: 'Agendar diagnóstico', hot: false,
   },
   {
     n: 'Scale + IA', d: 'Para escalar en varios canales y atender primero a los mejores.',
-    setup: '$2.490', split: 'o 3 pagos de $830', monthly: '$1.090',
+    setup: 2490, cuotas: 3, monthly: 1090,
     f: ['Meta + Google + TikTok, con remarketing', 'Hasta 3 páginas, una por servicio', 'Asistente que responde, califica y agenda 24/7', 'Detecta quién está listo para comprar', 'Sabes qué anuncio trae cada venta y tus anuncios aprenden de ella', 'Se conecta con el CRM que ya usas'],
     cta: 'Agendar diagnóstico', hot: true,
   },
   {
     n: 'A medida', d: 'Para empresas con varias sedes, marcas o sistemas propios.',
-    setup: null, split: null, monthly: null,
+    setup: null, cuotas: 0, monthly: 0,
     f: ['Todo lo de Scale + IA', 'Sitio web completo', 'Integración con tu CRM, ERP o sistema propio', 'Reglas de calificación a tu medida', 'Reportes a medida para tu equipo'],
     cta: 'Hablar de mi caso', hot: false,
   },
 ];
+const MIN_MESES = 3;
+const usd = (n: number) => '$' + n.toLocaleString('en-US');
 const steps = ['Diagnóstico gratis (15 min)', 'Implementación', 'Operación mensual'];
 ---
 <section id="planes" class="py-28 md:py-40">
   <div class="mx-auto max-w-6xl px-6">
-    <h2 class="text-center text-3xl font-semibold leading-[1.09] text-white sm:text-[44px]">Empieza desde $990.<br /><span class="text-slate-500">Diagnóstico gratis, sin compromiso.</span></h2>
+    <h2 class="text-center text-3xl font-semibold leading-[1.09] text-white sm:text-[44px]">Precios claros, sin sorpresas.<br /><span class="text-slate-500">Un pago inicial y una mensualidad.</span></h2>
+    <p class="mt-5 text-center text-[15px] text-slate-400">Precios en dólares (USD). El diagnóstico es gratis y sin compromiso.</p>
 
     <ol class="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[14px] text-slate-300">
       {steps.map((s, i) => (
@@ -48,10 +51,13 @@ const steps = ['Diagnóstico gratis (15 min)', 'Implementación', 'Operación me
           <div class="mt-6 border-y border-white/5 py-5">
             {p.setup ? (
               <>
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Implementación</p>
-                <p class="mt-1"><span class="text-sm text-slate-400">desde </span><span class="font-display text-4xl font-semibold tracking-tight text-white">{p.setup}</span></p>
-                <p class="text-sm text-slate-400">{p.split}</p>
-                <p class="mt-4 text-[15px] text-slate-300">+ desde <span class="font-semibold text-white">{p.monthly}</span> / mes</p>
+                <p class="text-[15px] font-semibold text-white">1. Implementación <span class="font-normal text-slate-400">· pago único</span></p>
+                <p class="mt-1 text-slate-400"><span class="text-sm">desde </span><span class="font-display text-4xl font-semibold tracking-tight text-white">{usd(p.setup)}</span></p>
+                <p class="mt-1 text-sm text-slate-400">O en {p.cuotas} cuotas de {usd(p.setup / p.cuotas)}. Construimos y conectamos todo.</p>
+                <p class="mt-6 text-[15px] font-semibold text-white">2. Operación <span class="font-normal text-slate-400">· cada mes</span></p>
+                <p class="mt-1 text-slate-400"><span class="text-sm">desde </span><span class="font-display text-4xl font-semibold tracking-tight text-white">{usd(p.monthly)}</span><span class="text-sm"> / mes</span></p>
+                <p class="mt-1 text-sm text-slate-400">Gestionamos tus anuncios y mantenemos el sistema.</p>
+                <p class="mt-6 rounded-xl bg-white/[0.04] px-4 py-3 text-sm text-slate-300">Implementación + {MIN_MESES} meses: <b class="whitespace-nowrap font-semibold text-white">desde {usd(p.setup + p.monthly * MIN_MESES)}</b></p>
               </>
             ) : (
               <>
@@ -72,7 +78,8 @@ const steps = ['Diagnóstico gratis (15 min)', 'Implementación', 'Operación me
 
     <div class="mx-auto mt-10 max-w-3xl space-y-2 text-center text-sm text-slate-500">
       <p>Tu precio final lo confirmamos en el diagnóstico gratis, según tus canales y tu volumen.</p>
-      <p>La inversión en anuncios no está incluida. Permanencia mínima de 3 meses; después, sin contrato.</p>
+      <p>El presupuesto de anuncios va aparte: lo defines tú y lo pagas directo a Meta, Google o TikTok.</p>
+      <p>Permanencia mínima de {MIN_MESES} meses de operación; después, sin contrato.</p>
       <p class="pt-2 text-slate-400">¿Necesitas un sitio web completo o integrar tu CRM/ERP? <a href="#webs" class="font-semibold text-cyan-400 hover:text-cyan-300">Lo sumamos a tu plan →</a></p>
     </div>
   </div>
