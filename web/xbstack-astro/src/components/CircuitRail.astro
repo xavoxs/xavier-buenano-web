@@ -4,7 +4,7 @@
 const A = 'M200 0 V120 L150 170 V330 L110 370 V560 L160 610 V900';
 const B = 'M200 260 L170 290 V450 L200 480 M150 330 H90 L60 360 V520 M110 560 H70 L40 590 V760 L80 800 V900';
 ---
-<svg class="circuit-rail pointer-events-none fixed right-0 top-0 z-30 hidden h-screen w-[200px] lg:block" viewBox="0 0 200 900" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+<svg class="circuit-rail pointer-events-none fixed right-0 top-0 z-30 hidden h-screen lg:block" viewBox="0 0 200 900" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
   <g stroke="#C8902F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
     <path id="cr-a" d={A} />
     <path id="cr-b" d={B} />
@@ -20,6 +20,7 @@ const B = 'M200 260 L170 290 V450 L200 480 M150 330 H90 L60 360 V520 M110 560 H7
   </g>
 </svg>
 <style>
-  .circuit-rail { opacity: .14; }
+  /* solo el margen libre a la derecha del contenido (max-w-6xl menos padding = 1104px) */
+  .circuit-rail { opacity: .14; width: clamp(0px, calc((100vw - 1104px) / 2 - 24px), 200px); }
   @media (prefers-reduced-motion: reduce) { .cr-pulse { display: none; } }
 </style>

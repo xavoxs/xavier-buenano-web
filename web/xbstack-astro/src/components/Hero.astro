@@ -76,7 +76,7 @@ const W = 520, H = 420;
             <p class="text-[12px] font-semibold">Tu agenda</p>
             <p class="font-display text-[13px] font-semibold text-amber-600">$<span id="fl-rev">0</span></p>
           </div>
-          <span id="fl-plus" class="pointer-events-none absolute right-3 top-1 text-[11px] font-bold text-emerald-600 opacity-0">+$1.800</span>
+          <span id="fl-plus" class="pointer-events-none absolute right-3 top-1 text-[11px] font-bold text-emerald-600 opacity-0">+$1,800</span>
           <div id="fl-cal" class="mt-2 grid grid-cols-4 gap-1.5">
             {Array.from({ length: 8 }).map(() => <span class="slot aspect-square rounded-md bg-slate-100"></span>)}
           </div>
@@ -138,7 +138,7 @@ const W = 520, H = 420;
   const fillSlot = () => {
     const s = slots[filled++]; s.classList.add('on'); setTimeout(() => s.classList.add('set'), 300);
     plus.classList.remove('go'); void plus.offsetWidth; plus.classList.add('go');
-    revenue += TICKET; rev.textContent = revenue.toLocaleString('es');
+    revenue += TICKET; rev.textContent = revenue.toLocaleString('en-US');
   };
 
   // Recorre una ruta y llama a done() al final
